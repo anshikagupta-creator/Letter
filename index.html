@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Letter</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0b0b;
+  font-family:monospace;
+  color:#f5f5f5;
+}
+
+.paper{
+  width:90%;
+  max-width:380px;
+  padding:20px;
+  border:1px solid rgba(255,215,0,0.3);
+  border-radius:15px;
+  background:rgba(255,255,255,0.03);
+  box-shadow:0 0 20px rgba(255,215,0,0.1);
+  min-height:300px;
+}
+
+h2{
+  color:gold;
+  font-size:18px;
+  text-align:center;
+}
+
+#text{
+  margin-top:10px;
+  font-size:14px;
+  line-height:1.6;
+  white-space:pre-line;
+}
+
+button{
+  margin-top:15px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:15px;
+  background:gold;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.cursor{
+  display:inline-block;
+  width:8px;
+  background:white;
+  animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="paper">
+
+  <h2>💌 A Letter For Dhruv</h2>
+
+  <div id="text"></div>
+
+  <button onclick="start()">▶ Read Letter</button>
+
+</div>
+
+<script>
+
+let fullText = 
+`Dear Dhruv 💛
+
+Sometimes words are not enough to explain feelings...
+
+But still, Anshika tries to write this for you ✨
+
+You are not just a friend,
+you are a beautiful part of memories 🌙
+
+Your presence feels like comfort in silence 🤍
+
+No matter how time changes,
+some people remain special forever 💫
+
+So today I just want to say...
+
+🎂 Happy Birthday Dhruv ✨
+
+Stay happy, keep smiling,
+and keep shining always 💛
+
+— From Anshika 💌`;
+
+let i = 0;
+
+function start(){
+
+  let text = document.getElementById("text");
+  text.innerHTML = "";
+
+  let interval = setInterval(()=>{
+
+    if(i < fullText.length){
+      text.innerHTML += fullText[i];
+      i++;
+    }else{
+      clearInterval(interval);
+    }
+
+  },30);
+
+}
+
+</script>
+
+</body>
+</html>
